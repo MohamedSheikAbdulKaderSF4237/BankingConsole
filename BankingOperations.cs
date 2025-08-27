@@ -7,24 +7,30 @@ using System.Threading.Tasks;
 
 namespace BankingConsole
 {
-    public class BankingOperations
+    public class BankingOperations:IBankingOperations
     {
-       
-        public static void ViewAllaccounts()
+        /*private IBankingOperations _bankingOperations;
+
+        public BankingOperations(IBankingOperations bankingOperations)
         {
-           for(int i = 0;i < Program.accountHolderslist.Count; i++)
+            _bankingOperations = bankingOperations;
+        } */
+     
+        public void ViewAllaccounts()
+        {
+           for(int i = 0;i < MainMenu.accountHolderslist.Count; i++)
             {
-                Console.WriteLine($"Account Number: "+Program.accountHolderslist[i].accountNumber);
-                Console.WriteLine($"Account Holder Name: "+ Program.accountHolderslist[i].accountHolderName);
-                Console.WriteLine($"Account Balance:" +Program.accountHolderslist[i].accountBalance);
+                Console.WriteLine($"Account Number: "+MainMenu.accountHolderslist[i].accountNumber);
+                Console.WriteLine($"Account Holder Name: "+ MainMenu.accountHolderslist[i].accountHolderName);
+                Console.WriteLine($"Account Balance:" +MainMenu.accountHolderslist[i].accountBalance);
                 Console.WriteLine("--------------------------------------------------");
             }
         }
 
-        public static void ViewBalance(int accountNumber)
+        public void ViewBalance(int accountNumber)
         {
             int flag = 0;
-            foreach(var account in Program.accountHolderslist)
+            foreach(var account in MainMenu.accountHolderslist)
             {
                 if(account.accountNumber == accountNumber)
                 {
@@ -38,12 +44,12 @@ namespace BankingConsole
             }
 
         }
-        public static void TransferMoney(int fromAccount, int toAccount, double amount)
+        public void TransferMoney(int fromAccount, int toAccount, double amount)
         {
             AccountHolderDetails sender = null;
             AccountHolderDetails receiver = null;
 
-            foreach (var account in Program.accountHolderslist)
+            foreach (var account in MainMenu.accountHolderslist)
             {
                 if (account.accountNumber == fromAccount)
                 {
